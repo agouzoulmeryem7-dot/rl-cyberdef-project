@@ -1,0 +1,25 @@
+RÉSUMÉ AUTOMATIQUE (à relire et interpréter ; unité = graine, IC 95 % de Student)
+
+[bruit low]
+  meilleure configuration : D0U0P0 (DQN de base) retour -8.8
+  « restaurer si alerte » : -9.7
+  vs heuristique, meilleur : -
+  vs heuristique, pire : D1U0P0
+  vs heuristique, indistinguable : D0U0P0, D0U1P0, D0U0P1, D1U1P0, D1U0P1, D0U1P1, D1U1P1
+  effets significatifs sur le retour : aucun
+
+[bruit medium]
+  meilleure configuration : D0U1P0 (Dueling) retour -36.8
+  « restaurer si alerte » : -25.3
+  vs heuristique, meilleur : -
+  vs heuristique, pire : D0U0P0, D1U0P0, D0U1P0, D0U0P1, D1U1P0, D1U0P1, D0U1P1, D1U1P1
+  vs heuristique, indistinguable : -
+  effets significatifs sur le retour : aucun
+
+[bruit high]
+  meilleure configuration : D1U0P0 (Double) retour -130.4
+  « restaurer si alerte » : -55.9
+  vs heuristique, meilleur : -
+  vs heuristique, pire : D0U0P0, D1U0P0, D0U1P0, D0U0P1, D1U1P0, D1U0P1, D0U1P1, D1U1P1
+  vs heuristique, indistinguable : -
+  effets significatifs sur le retour : D (+11.4), U (-32.6)

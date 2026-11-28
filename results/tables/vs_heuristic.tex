@@ -1,0 +1,35 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lllllll}
+\hline
+noise & config & name & diff\_mean & t\_low & t\_high & verdict \\
+\hline
+low & D0U0P0 & DQN de base & 0.9 & -3.2 & 5.0 & indistinguable \\
+low & D1U0P0 & Double & -3.3 & -5.5 & -1.2 & pire \\
+low & D0U1P0 & Dueling & 0.7 & -2.5 & 3.9 & indistinguable \\
+low & D0U0P1 & PER & -3.4 & -7.8 & 1.1 & indistinguable \\
+low & D1U1P0 & Double+Dueling & -3.4 & -11.7 & 4.8 & indistinguable \\
+low & D1U0P1 & Double+PER & -8.8 & -28.0 & 10.4 & indistinguable \\
+low & D0U1P1 & Dueling+PER & -4.2 & -14.0 & 5.6 & indistinguable \\
+low & D1U1P1 & Double+Dueling+PER & -2.3 & -5.7 & 1.1 & indistinguable \\
+medium & D0U0P0 & DQN de base & -18.3 & -33.4 & -3.2 & pire \\
+medium & D1U0P0 & Double & -14.0 & -21.3 & -6.6 & pire \\
+medium & D0U1P0 & Dueling & -11.4 & -20.0 & -2.9 & pire \\
+medium & D0U0P1 & PER & -26.1 & -38.9 & -13.4 & pire \\
+medium & D1U1P0 & Double+Dueling & -16.2 & -28.3 & -4.0 & pire \\
+medium & D1U0P1 & Double+PER & -33.9 & -45.5 & -22.4 & pire \\
+medium & D0U1P1 & Dueling+PER & -36.1 & -51.3 & -20.9 & pire \\
+medium & D1U1P1 & Double+Dueling+PER & -27.0 & -40.2 & -13.8 & pire \\
+high & D0U0P0 & DQN de base & -99.8 & -117.7 & -81.8 & pire \\
+high & D1U0P0 & Double & -74.5 & -87.4 & -61.5 & pire \\
+high & D0U1P0 & Dueling & -125.9 & -134.5 & -117.3 & pire \\
+high & D0U0P1 & PER & -97.7 & -111.0 & -84.3 & pire \\
+high & D1U1P0 & Double+Dueling & -112.7 & -135.5 & -89.9 & pire \\
+high & D1U0P1 & Double+PER & -92.9 & -121.2 & -64.7 & pire \\
+high & D0U1P1 & Dueling+PER & -129.5 & -147.4 & -111.5 & pire \\
+high & D1U1P1 & Double+Dueling+PER & -127.2 & -141.6 & -112.8 & pire \\
+\hline
+\end{tabular}
+\caption{Différence appariée avec « restaurer si alerte » (IC 95 \% sur les graines).}
+\end{table}

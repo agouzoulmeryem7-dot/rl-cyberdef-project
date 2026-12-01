@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llllllll}
+\hline
+noise & config & return\_mean & ci\_low & ci\_high & availability & final\_infected\_frac & n\_episodes \\
+\hline
+high & random & -256.2 & -277.5 & -235.0 & 0.6 & 0.3 & 100 \\
+high & restore\_if\_alert & -55.9 & -73.2 & -41.1 & 0.9 & 0.0 & 100 \\
+low & random & -256.2 & -277.5 & -235.0 & 0.6 & 0.3 & 100 \\
+low & restore\_if\_alert & -9.7 & -10.3 & -9.2 & 1.0 & 0.0 & 100 \\
+medium & random & -256.2 & -277.5 & -235.0 & 0.6 & 0.3 & 100 \\
+medium & restore\_if\_alert & -25.3 & -34.7 & -20.1 & 1.0 & 0.0 & 100 \\
+\hline
+\end{tabular}
+\caption{Références (IC bootstrap sur les épisodes d'évaluation).}
+\end{table}

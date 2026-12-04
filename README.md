@@ -183,9 +183,3 @@ d'abord) ; IC de Student et bootstrap sur les graines ; différence avec « rest
 mêmes graines d'évaluation ; effets des composants et interactions du plan 2^3 calculés graine par graine.
 `summary.txt` est un résumé automatique : à relire, jamais à recopier sans interprétation.
 
-## 11. Contributions et usage d'outils d'IA
-
-À compléter par le groupe (journal des contributions exigé par la fiche). Éléments à déclarer :
-Double DQN / Dueling / PER : Meryem ; environnement, DQN de base, note de cadrage, intégration et campagne :
-voir l'historique git. Un assistant d'IA a aidé pour l'intégration, la campagne et les tests : à déclarer dans le
-rapport, et chacun doit pouvoir expliquer chaque ligne de ce qu'il rend.

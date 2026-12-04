@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "name": "ep6000", "noise": "high", "seed": 102, "overrides": {"n_episodes": 6000}, "train_seconds": 660.6, "val_return_mean": -119.37899999999999}

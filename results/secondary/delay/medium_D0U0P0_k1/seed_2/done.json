@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "spec": {"exp": "delay", "noise": "medium", "code": "D0U0P0", "seed": 2, "delay": 1, "tag": "k1"}, "train_seconds": 549.4, "eval_return_mean": -193.12399999999997}

@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "name": "lr5e-5", "noise": "medium", "seed": 100, "overrides": {"lr": 5e-05}, "train_seconds": 573.6, "val_return_mean": -19.729000000000006}

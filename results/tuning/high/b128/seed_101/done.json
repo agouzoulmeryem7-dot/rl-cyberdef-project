@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "name": "b128", "noise": "high", "seed": 101, "overrides": {"batch_size": 128}, "train_seconds": 548.2, "val_return_mean": -173.6179999999999}

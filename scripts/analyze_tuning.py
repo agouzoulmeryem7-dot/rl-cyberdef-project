@@ -12,11 +12,14 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from cyberdef.stats import t_ci
-from cyberdef.tuning import GRID, TUNING_NOISES, TUNING_SEEDS
+from cyberdef.tuning import ALL_SETS, GRID, GRID2, STAGE2_CONTROL, TUNING_NOISES, TUNING_SEEDS
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default="results/tuning")
+ap.add_argument("--stage", type=int, choices=[1, 2], default=1, help="1 = phase A (témoin ref) ; 2 = phase A2 (témoin lr1e-4)")
 a = ap.parse_args()
+CONTROL = STAGE2_CONTROL if a.stage == 2 else "ref"
+NAMES = list(GRID2) + [CONTROL] if a.stage == 2 else list(GRID)
 MARGIN = 0.05                      # amélioration minimale exigée (évite de choisir un jeu au hasard avec 3 graines)
 fs = glob.glob(os.path.join(a.root, "*", "*", "seed_*", "eval.csv"))
 if not fs:
@@ -25,10 +28,10 @@ d = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True)
 ps = d.groupby(["noise", "name", "seed"], as_index=False)["return"].mean()
 rows, ref = [], {}
 for noise in TUNING_NOISES:
-    g = ps[(ps.noise == noise) & (ps.name == "ref")]["return"]
+    g = ps[(ps.noise == noise) & (ps.name == CONTROL)]["return"]
     ref[noise] = g.mean() if len(g) else np.nan
-for name in GRID:
-    row = {"name": name, "overrides": str(GRID[name])}
+for name in NAMES:
+    row = {"name": name, "overrides": str(ALL_SETS[name])}
     scores, complete = [], True
     for noise in TUNING_NOISES:
         v = ps[(ps.noise == noise) & (ps.name == name)]["return"].values
@@ -43,14 +46,24 @@ for name in GRID:
     row["complet"] = complete
     rows.append(row)
 r = pd.DataFrame(rows).sort_values("score", ascending=False, na_position="last")
-r.to_csv(os.path.join(a.root, "ranking.csv"), index=False)
+r.to_csv(os.path.join(a.root, "ranking.csv" if a.stage == 1 else "ranking_stage2.csv"), index=False)
 pd.set_option("display.width", 200)
 print(r[["name", "medium_mean", "high_mean", "score", "complet"]].to_string(index=False))
 ok = r[r.complet & r.score.notna()]
 if ok.empty:
     sys.exit("Aucun jeu complet : attendre la fin des runs.")
 best = ok.iloc[0]
-winner = best["name"] if best["score"] > MARGIN else "ref"
-print(f"\nGagnant selon le critère fixé : {winner} (meilleur score {best['score']:.3f} ; marge exigée {MARGIN}).")
-with open(os.path.join(a.root, "winner.txt"), "w") as f:
-    f.write(winner)
+winner = best["name"] if best["score"] > MARGIN else CONTROL
+print(f"\nGagnant (phase A{'2' if a.stage == 2 else ''}) selon le critère fixé : {winner} (meilleur score {best['score']:.3f} ; marge exigée {MARGIN}).")
+def _write(fn):
+    with open(os.path.join(a.root, fn), "w") as f:
+        f.write(winner)
+
+
+if a.stage == 1:
+    _write("winner_stage1.txt")
+    if not os.path.exists(os.path.join(a.root, "winner_stage2.txt")):     # ne pas écraser le choix final de A2
+        _write("winner.txt")
+else:
+    _write("winner_stage2.txt")
+    _write("winner.txt")                                                  # choix final utilisé par make_protocol_v2.py

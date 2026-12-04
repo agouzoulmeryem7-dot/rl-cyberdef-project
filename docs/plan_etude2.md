@@ -42,3 +42,29 @@ et sera décrite dans un plan séparé, avant tout lancement.
 ## Ce qu'on rapportera
 Les deux études, les classements du réglage (y compris les jeux qui n'ont rien amélioré), et les intervalles de
 confiance. Si l'étude 2 n'améliore rien, on le dit. L'étude 2 est présentée comme exploratoire et décidée après coup.
+
+---
+
+## AMENDEMENT : phase A2 (3 décembre 2026, écrit AVANT le lancement de A2)
+
+**Ce qui s'est passé en phase A** (72 runs terminés ; classement dans `results/tuning/ranking.csv`) : le critère fixé
+d'avance a retenu **lr 1e-4** (score +0,49 ; medium −26,7 et high −66,3 contre −46,7 et −147,0 pour le témoin, sur les
+graines de validation 100-102). L'amélioration est présente dans les 3 graines aux deux niveaux de bruit. Le DQN reste
+derrière l'heuristique sur ces mêmes graines (−20,1 et −44,9).
+
+**Pourquoi un amendement.** lr 1e-4 est la **plus petite** valeur testée : l'optimum peut être plus bas. Cette décision est
+prise après avoir vu les résultats de la phase A ; elle est déclarée comme telle.
+
+**Phase A2 (fixée ici, dans `cyberdef/tuning.py`, jeux `GRID2`)** : 4 jeux, tous au DQN de base, mêmes bruits (medium, high),
+mêmes graines d'entraînement 100-102, mêmes graines de validation 400000+ :
+`lr5e-5`, `lr3e-5`, `lr1e-4_eps80k` (lr 1e-4 + décroissance de ε sur 80 000 pas), `lr1e-4_ep6000` (lr 1e-4 + 6 000 épisodes).
+24 runs. Le témoin de A2 est `lr1e-4`, déjà mesuré en phase A avec les mêmes graines : il n'est pas relancé.
+
+**Critère, identique à la phase A** : score = moyenne sur les deux bruits de (retour − retour du témoin) / |retour du témoin|.
+Le meilleur jeu de A2 est retenu seulement si son score dépasse **5 %** ; sinon on garde lr 1e-4.
+`python scripts/analyze_tuning.py --stage 2` applique ce critère, écrit `results/tuning/ranking_stage2.csv` et le choix
+final dans `results/tuning/winner.txt`. Le protocole v2 utilisera ce choix final.
+
+**Limites déclarées.** 16 jeux au total ont été comparés sur 3 graines : le classement est bruité et le meilleur jeu est
+probablement un peu surestimé (biais de sélection). La phase B (8 graines, graines d'évaluation 200000+) en donnera une
+mesure non biaisée. Après A2, **aucun nouveau réglage** : la phase B suit directement.

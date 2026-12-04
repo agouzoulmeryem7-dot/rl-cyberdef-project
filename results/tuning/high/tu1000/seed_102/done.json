@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "name": "tu1000", "noise": "high", "seed": 102, "overrides": {"target_update_every": 1000}, "train_seconds": 588.5, "val_return_mean": -139.58299999999997}

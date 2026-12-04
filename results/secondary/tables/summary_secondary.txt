@@ -1,0 +1,28 @@
+=== Expérience 1 : décalage de bruit (retour moyen, IC95 % Student sur les runs ; ligne = bruit d'entraînement)
+-- D0U0P0
+   entraîné low    | éval low:    -8.8 | éval medium:   -25.8 | éval high:   -73.8
+   entraîné medium | éval low:   -23.7 | éval medium:   -43.6 | éval high:   -89.6
+   entraîné high   | éval low:  -115.9 | éval medium:  -119.4 | éval high:  -155.7
+-- D1U1P1
+   entraîné low    | éval low:   -12.0 | éval medium:   -37.4 | éval high:   -78.6
+   entraîné medium | éval low:   -39.9 | éval medium:   -52.3 | éval high:  -104.8
+   entraîné high   | éval low:  -168.1 | éval medium:  -173.9 | éval high:  -183.1
+-- 8 configs
+   entraîné low    | éval low:   -12.7 | éval medium:   -33.9 | éval high:   -82.3
+   entraîné medium | éval low:   -31.0 | éval medium:   -48.2 | éval high:   -95.2
+   entraîné high   | éval low:  -130.8 | éval medium:  -139.3 | éval high:  -163.4
+   heuristique : high: -55.9, low: -9.7, medium: -25.3
+
+=== Expérience 2 : démarrage guidé (chaud − froid, apparié par graine ; >0 = le démarrage guidé aide)
+high   D0U0P0: chaud  -146.0 | froid  -155.7 | diff    9.7 [ -23.1,   42.4] | heuristique -55.9
+high   D1U1P1: chaud  -184.1 | froid  -183.1 | diff   -1.0 [ -19.2,   17.3] | heuristique -55.9
+medium D0U0P0: chaud   -43.0 | froid   -43.6 | diff    0.7 [ -14.3,   15.7] | heuristique -25.3
+medium D1U1P1: chaud   -43.5 | froid   -52.3 | diff    8.8 [  -6.1,   23.7] | heuristique -25.3
+
+=== Expérience 4 : alertes en retard (bruit medium ; retour moyen, IC95 % sur 5 graines)
+retard k0: D0U0P0    -43.6 [   -58.7,    -28.5] (n=5) | heuristique   -25.3 | aléatoire  -256.2
+retard k0: D1U1P1    -52.3 [   -65.5,    -39.1] (n=5) | heuristique   -25.3 | aléatoire  -256.2
+retard k1: D0U0P0   -172.4 [  -190.3,   -154.6] (n=5) | heuristique  -117.4 | aléatoire  -256.2
+retard k1: D1U1P1   -206.7 [  -222.3,   -191.1] (n=5) | heuristique  -117.4 | aléatoire  -256.2
+retard k3: D0U0P0   -252.2 [  -281.0,   -223.4] (n=5) | heuristique  -345.9 | aléatoire  -256.2
+retard k3: D1U1P1   -231.3 [  -251.0,   -211.6] (n=5) | heuristique  -345.9 | aléatoire  -256.2

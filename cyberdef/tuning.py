@@ -38,9 +38,21 @@ GRID = {
 }
 
 
+# Phase A2 (amendement du 3 décembre 2026, décidé après les résultats de la phase A : lr 1e-4 était la plus petite
+# valeur testée). Témoin de la phase A2 = « lr1e-4 » (déjà mesuré en phase A, mêmes graines : non relancé).
+GRID2 = {
+    "lr5e-5": {"lr": 5e-5},
+    "lr3e-5": {"lr": 3e-5},
+    "lr1e-4_eps80k": {"lr": 1e-4, "eps_decay_steps": 80_000},
+    "lr1e-4_ep6000": {"lr": 1e-4, "n_episodes": 6000},
+}
+STAGE2_CONTROL = "lr1e-4"
+ALL_SETS = {**GRID, **GRID2}
+
+
 def make_tuning_cfg(proto: dict, name: str):
     cfg = make_cfg(proto, "D0U0P0")                     # DQN de base : aucune amélioration
-    return dataclasses.replace(cfg, **GRID[name])
+    return dataclasses.replace(cfg, **ALL_SETS[name])
 
 
 def tuning_jobs(noises=TUNING_NOISES, names=None, seeds=TUNING_SEEDS):
@@ -86,7 +98,7 @@ def run_tuning_job(noise: str, name: str, seed: int, proto_path: str, root: str)
     _write_csv(os.path.join(tmp, "training.csv"), [{"name": name, "noise": noise, **r} for r in rows])
     ev = evaluate_policy(agent.greedy_policy(), env_cfg, proto["evaluation"]["n_episodes"], seed_base=VALIDATION_SEED_BASE)
     _write_csv(os.path.join(tmp, "eval.csv"), [{"name": name, "noise": noise, "seed": seed, "eval_seed": r["env_seed"], **r} for r in ev])
-    json.dump({"protocol_hash": h, "name": name, "noise": noise, "seed": seed, "overrides": {k: list(v) if isinstance(v, tuple) else v for k, v in GRID[name].items()},
+    json.dump({"protocol_hash": h, "name": name, "noise": noise, "seed": seed, "overrides": {k: list(v) if isinstance(v, tuple) else v for k, v in ALL_SETS[name].items()},
                "train_seconds": round(train_s, 1), "val_return_mean": float(np.mean([r["return"] for r in ev]))},
               open(os.path.join(tmp, "done.json"), "w"))
     shutil.rmtree(final, ignore_errors=True)

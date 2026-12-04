@@ -51,6 +51,3 @@ Pas de changement des conditions, des graines ou des métriques après avoir vu 
 Pas de sélection des résultats favorables. Avec 5 graines, un intervalle qui contient 0 se rapporte
 comme « non distinguable du bruit », pas comme un effet.
 
-## Temps estimé
-Expérience 1 : quelques minutes. Expériences 2 et 4 : 40 runs, environ 650 s par run (mesuré sur la
-campagne principale, PER plus lent) soit environ 2 heures avec 4 cœurs. Non mesuré sur ces expériences.

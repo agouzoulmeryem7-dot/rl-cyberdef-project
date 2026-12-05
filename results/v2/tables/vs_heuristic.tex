@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lllllll}
+\hline
+noise & config & name & diff\_mean & t\_low & t\_high & verdict \\
+\hline
+medium & D0U0P0 & DQN de base & 5.6 & 1.8 & 9.5 & meilleur \\
+medium & D1U0P0 & Double & 3.0 & -0.4 & 6.3 & indistinguable \\
+medium & D0U1P0 & Dueling & 6.2 & 1.7 & 10.7 & meilleur \\
+medium & D0U0P1 & PER & -3.7 & -11.1 & 3.7 & indistinguable \\
+medium & D1U1P0 & Double+Dueling & 5.2 & 0.5 & 9.9 & meilleur \\
+medium & D1U0P1 & Double+PER & -8.5 & -19.6 & 2.5 & indistinguable \\
+medium & D0U1P1 & Dueling+PER & 2.3 & -5.4 & 10.1 & indistinguable \\
+medium & D1U1P1 & Double+Dueling+PER & 9.0 & 7.7 & 10.4 & meilleur \\
+high & D0U0P0 & DQN de base & -8.7 & -14.5 & -2.8 & pire \\
+high & D1U0P0 & Double & -11.6 & -20.8 & -2.5 & pire \\
+high & D0U1P0 & Dueling & -3.0 & -15.9 & 9.8 & indistinguable \\
+high & D0U0P1 & PER & -13.6 & -20.5 & -6.6 & pire \\
+high & D1U1P0 & Double+Dueling & -4.7 & -14.0 & 4.6 & indistinguable \\
+high & D1U0P1 & Double+PER & -19.1 & -28.3 & -9.8 & pire \\
+high & D0U1P1 & Dueling+PER & -10.2 & -21.0 & 0.6 & indistinguable \\
+high & D1U1P1 & Double+Dueling+PER & -12.7 & -21.8 & -3.5 & pire \\
+\hline
+\end{tabular}
+\caption{Différence appariée avec « restaurer si alerte » (IC 95 \% sur les graines).}
+\end{table}

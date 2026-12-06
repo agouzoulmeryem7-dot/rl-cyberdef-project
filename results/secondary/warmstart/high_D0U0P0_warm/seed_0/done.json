@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "spec": {"exp": "warmstart", "noise": "high", "code": "D0U0P0", "seed": 0, "delay": 0, "tag": "warm"}, "train_seconds": 518.5, "eval_return_mean": -155.052}

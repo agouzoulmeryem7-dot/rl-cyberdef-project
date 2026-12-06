@@ -1,221 +1,86 @@
+"""Figures des expériences secondaires, à partir de results/secondary/tables/ (écrits par analyze_secondary.py).
+  python scripts/plot_secondary.py
+Sorties : results/secondary/figures/{shift_heatmap,warmstart_effect,delay_effect}.png"""
+import argparse
+import os
 
-from pathlib import Path
-
-import pandas as pd
-import matplotlib.pyplot as plt
+import matplotlib
 import numpy as np
+import pandas as pd
 
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
-# --------------------------------------------------
-# 1. Chemins
-# --------------------------------------------------
+ap = argparse.ArgumentParser()
+ap.add_argument("--root", default="results/secondary")
+a = ap.parse_args()
+T, F = os.path.join(a.root, "tables"), os.path.join(a.root, "figures")
+os.makedirs(F, exist_ok=True)
+NOISES = ["low", "medium", "high"]
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+# ---- 1. décalage de bruit : cartes de chaleur (lignes = bruit d'entraînement, colonnes = bruit d'évaluation)
+p = os.path.join(T, "shift_matrix.csv")
+if os.path.exists(p):
+    d = pd.read_csv(p)
+    scopes = [s for s in ("D0U0P0", "D1U1P1", "8 configs") if s in set(d.portee)]
+    fig, axes = plt.subplots(1, len(scopes), figsize=(5.2 * len(scopes), 4.6), squeeze=False, gridspec_kw={"wspace": 0.45})
+    heur = d.drop_duplicates("eval_noise").set_index("eval_noise")["heuristique"]
+    vmin, vmax = d["mean"].min(), d["mean"].max()
+    for ax, s in zip(axes[0], scopes):
+        m = d[d.portee == s].pivot(index="train_noise", columns="eval_noise", values="mean").reindex(index=NOISES, columns=NOISES)
+        im = ax.imshow(m.values, cmap="RdYlGn", vmin=vmin, vmax=vmax)
+        for i in range(3):
+            for j in range(3):
+                ax.text(j, i, f"{m.values[i, j]:.0f}", ha="center", va="center", fontsize=10,
+                        fontweight="bold" if i == j else "normal")
+        ax.set_xticks(range(3), [f"{n}\n(heur. {heur[n]:.0f})" for n in NOISES], fontsize=8)
+        ax.set_yticks(range(3), NOISES)
+        ax.set_xlabel("bruit à l'évaluation")
+        if ax is axes[0][0]:
+            ax.set_ylabel("bruit à l'entraînement")
+        ax.set_title(s, fontsize=10)
+    fig.suptitle("Décalage de bruit : retour moyen (diagonale en gras = pas de décalage ; plus vert = meilleur)", fontsize=10)
+    fig.colorbar(im, ax=axes[0].tolist(), shrink=0.8, label="retour moyen")
+    fig.savefig(os.path.join(F, "shift_heatmap.png"), dpi=150, bbox_inches="tight")
+    plt.close(fig)
 
-TABLES_DIR = BASE_DIR / "results" / "secondary" / "tables"
-OUTPUT_DIR = BASE_DIR / "results" / "secondary" / "figures"
-
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-
-# --------------------------------------------------
-# 2. Chargement des résultats
-# --------------------------------------------------
-
-shift = pd.read_csv(TABLES_DIR / "shift_matrix.csv")
-warmstart = pd.read_csv(TABLES_DIR / "warmstart_effect.csv")
-delay = pd.read_csv(TABLES_DIR / "delay_effect.csv")
-
-print("Fichiers CSV chargés avec succès.")
-
-
-# --------------------------------------------------
-# 3. Figure 1 : Heatmap du décalage de bruit
-# --------------------------------------------------
-
-configs = ["D0U0P0", "D1U1P1"]
-noise_levels = ["low", "medium", "high"]
-
-fig, axes = plt.subplots(1, 2, figsize=(13, 5))
-
-for ax, config in zip(axes, configs):
-
-    data = shift[shift["portee"] == config]
-
-    matrix = data.pivot(
-        index="train_noise",
-        columns="eval_noise",
-        values="mean"
-    )
-
-    matrix = matrix.reindex(
-        index=noise_levels,
-        columns=noise_levels
-    )
-
-    image = ax.imshow(matrix.values, aspect="auto")
-
-    ax.set_title(f"Configuration {config}")
-    ax.set_xlabel("Bruit d'évaluation")
-    ax.set_ylabel("Bruit d'entraînement")
-
-    ax.set_xticks(range(len(noise_levels)))
-    ax.set_xticklabels(noise_levels)
-
-    ax.set_yticks(range(len(noise_levels)))
-    ax.set_yticklabels(noise_levels)
-
-    for i in range(len(noise_levels)):
-        for j in range(len(noise_levels)):
-            value = matrix.iloc[i, j]
-            ax.text(
-                j, i, f"{value:.1f}",
-                ha="center",
-                va="center"
-            )
-
-    fig.colorbar(image, ax=ax, label="Retour moyen")
-
-fig.suptitle("Expérience 1 : Décalage de bruit")
-fig.tight_layout()
-
-fig.savefig(
-    OUTPUT_DIR / "figure1_heatmap_shift.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close(fig)
-
-
-# --------------------------------------------------
-# 4. Figure 2 : Démarrage guidé (chaud vs froid)
-# --------------------------------------------------
-
-warmstart["label"] = (
-    warmstart["noise"] + "\n" + warmstart["config"]
-)
-
-x = np.arange(len(warmstart))
-width = 0.35
-
-fig, ax = plt.subplots(figsize=(11, 6))
-
-ax.bar(
-    x - width / 2,
-    warmstart["chaud"],
-    width,
-    label="Démarrage guidé (chaud)"
-)
-
-ax.bar(
-    x + width / 2,
-    warmstart["froid"],
-    width,
-    label="Démarrage classique (froid)"
-)
-
-ax.set_title("Expérience 2 : Démarrage guidé vs classique")
-ax.set_xlabel("Niveau de bruit et configuration")
-ax.set_ylabel("Retour moyen")
-
-ax.set_xticks(x)
-ax.set_xticklabels(warmstart["label"])
-
-ax.axhline(0, linewidth=0.8)
-ax.legend()
-ax.grid(axis="y", alpha=0.3)
-
-fig.tight_layout()
-
-fig.savefig(
-    OUTPUT_DIR / "figure2_warmstart.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close(fig)
-
-
-# --------------------------------------------------
-# 5. Figure 3 : Effet du retard des alertes
-# --------------------------------------------------
-
-fig, axes = plt.subplots(1, 2, figsize=(13, 5))
-
-delay_order = ["k0", "k1", "k3"]
-
-for ax, config in zip(axes, configs):
-
-    data = delay[delay["config"] == config].copy()
-
-    data["retard"] = pd.Categorical(
-        data["retard"],
-        categories=delay_order,
-        ordered=True
-    )
-
-    data = data.sort_values("retard")
-
-    x_values = np.arange(len(data))
-
-    means = data["mean"].to_numpy()
-    lower = data["ci_low"].to_numpy()
-    upper = data["ci_high"].to_numpy()
-
-    errors = np.vstack([
-        means - lower,
-        upper - means
-    ])
-
-    ax.errorbar(
-        x_values,
-        means,
-        yerr=errors,
-        marker="o",
-        capsize=5,
-        label=config
-    )
-
-    heuristic = data["heuristique"].to_numpy()
-
-    ax.plot(
-        x_values,
-        heuristic,
-        marker="s",
-        linestyle="--",
-        label="Heuristique"
-    )
-
-    ax.set_title(f"Configuration {config}")
-    ax.set_xlabel("Retard des alertes")
-    ax.set_ylabel("Retour moyen")
-
-    ax.set_xticks(x_values)
-    ax.set_xticklabels(data["retard"].astype(str))
-
+# ---- 2. démarrage guidé : différence chaud − froid avec IC 95 %
+p = os.path.join(T, "warmstart_effect.csv")
+if os.path.exists(p):
+    d = pd.read_csv(p)
+    fig, ax = plt.subplots(figsize=(6.5, 3.6))
+    labels = [f"{r.noise}\n{r.config}" for r in d.itertuples()]
+    y = np.arange(len(d))
+    ax.errorbar(d["diff"], y, xerr=[d["diff"] - d["t_low"], d["t_high"] - d["diff"]], fmt="o", capsize=4)
+    ax.axvline(0, color="k", lw=1)
+    ax.set_yticks(y, labels, fontsize=8)
+    ax.set_xlabel("chaud − froid (retour) ; > 0 = le démarrage guidé aide ; IC 95 % sur 5 graines")
+    ax.set_title("Démarrage guidé par l'heuristique")
     ax.grid(alpha=0.3)
-    ax.legend()
+    fig.tight_layout()
+    fig.savefig(os.path.join(F, "warmstart_effect.png"), dpi=150)
+    plt.close(fig)
 
-fig.suptitle("Expérience 4 : Effet du retard des alertes")
-fig.tight_layout()
-
-fig.savefig(
-    OUTPUT_DIR / "figure3_delay.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close(fig)
-
-
-# --------------------------------------------------
-# 6. Fin
-# --------------------------------------------------
-
-print("\nLes trois figures ont été générées avec succès :")
-
-for file in sorted(OUTPUT_DIR.glob("*.png")):
-    print(f"- {file}")
-
-print("\nDossier de sortie :", OUTPUT_DIR)
+# ---- 3. alertes en retard : retour selon le retard k
+p = os.path.join(T, "delay_effect.csv")
+if os.path.exists(p):
+    d = pd.read_csv(p)
+    d["k"] = d["retard"].str.lstrip("k").astype(int)
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+    for i, (cfg, g) in enumerate(d.groupby("config")):
+        g = g.sort_values("k")
+        ax.errorbar(g["k"] + 0.04 * (i - 0.5), g["mean"], yerr=[g["mean"] - g["ci_low"], g["ci_high"] - g["mean"]],
+                    marker="o", capsize=3, label=cfg)
+    h = d.drop_duplicates("k").sort_values("k")
+    ax.plot(h["k"], h["heuristique"], "r--", marker="s", label="restore_if_alert")
+    ax.plot(h["k"], h["aleatoire"], "k:", marker="x", label="aléatoire")
+    ax.set_xticks(sorted(d["k"].unique()))
+    ax.set_xlabel("retard des alertes (pas)")
+    ax.set_ylabel("retour moyen (bruit medium)")
+    ax.set_title("Alertes en retard (agents entraînés avec le protocole de l'étude 1)")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(os.path.join(F, "delay_effect.png"), dpi=150)
+    plt.close(fig)
+print("Figures écrites dans", F)

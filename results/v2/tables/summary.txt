@@ -1,0 +1,17 @@
+RÉSUMÉ AUTOMATIQUE (à relire et interpréter ; unité = graine, IC 95 % de Student)
+
+[bruit medium]
+  meilleure configuration : D1U1P1 (Double+Dueling+PER) retour -16.3
+  « restaurer si alerte » : -25.3
+  vs heuristique, meilleur : D0U0P0, D0U1P0, D1U1P0, D1U1P1
+  vs heuristique, pire : -
+  vs heuristique, indistinguable : D1U0P0, D0U0P1, D1U0P1, D0U1P1
+  effets significatifs sur le retour : U (+6.6), P (-5.2), DxU (+3.3), UxP (+5.2), DxUxP (+2.5)
+
+[bruit high]
+  meilleure configuration : D0U1P0 (Dueling) retour -58.9
+  « restaurer si alerte » : -55.9
+  vs heuristique, meilleur : -
+  vs heuristique, pire : D0U0P0, D1U0P0, D0U0P1, D1U0P1, D1U1P1
+  vs heuristique, indistinguable : D0U1P0, D1U1P0, D0U1P1
+  effets significatifs sur le retour : P (-6.9)

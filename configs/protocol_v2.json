@@ -1,0 +1,47 @@
+{
+  "_comment": "PROTOCOLE ÉTUDE 2 (hyperparamètres réglés sur des graines de validation 100-102 / 400000+ ; jeu retenu : lr1e-4_ep6000). Décidé après l'étude 1. Ne plus modifier après avoir vu les résultats.",
+  "design": "plan factoriel 2^3 : use_double x use_dueling x use_per ; code de configuration D<d>U<u>P<p>, 'D0U0P0' = DQN de base, 'D1U1P1' = les trois",
+  "noise_levels": [
+    "medium",
+    "high"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "env_seed_stride": 10000,
+  "dqn": {
+    "hidden_sizes": [
+      128,
+      128
+    ],
+    "gamma": 0.9,
+    "lr": 0.0001,
+    "batch_size": 64,
+    "buffer_size": 50000,
+    "learning_starts": 1000,
+    "target_update_every": 200,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_steps": 40000,
+    "grad_clip": 10.0,
+    "reward_scale": 0.1,
+    "n_episodes": 6000,
+    "window": 50,
+    "per_alpha": 0.6,
+    "per_beta_start": 0.4,
+    "per_beta_steps": 150000,
+    "per_eps": 1e-05
+  },
+  "evaluation": {
+    "n_episodes": 100,
+    "eval_seed_base": 200000,
+    "epsilon": 0.0
+  }
+}

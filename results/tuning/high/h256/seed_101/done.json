@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "name": "h256", "noise": "high", "seed": 101, "overrides": {"hidden_sizes": [256, 256]}, "train_seconds": 799.4, "val_return_mean": -167.04500000000004}

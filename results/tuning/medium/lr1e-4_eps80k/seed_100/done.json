@@ -1,0 +1,1 @@
+{"protocol_hash": "714ca441fdc2", "name": "lr1e-4_eps80k", "noise": "medium", "seed": 100, "overrides": {"lr": 0.0001, "eps_decay_steps": 80000}, "train_seconds": 565.8, "val_return_mean": -11.175}

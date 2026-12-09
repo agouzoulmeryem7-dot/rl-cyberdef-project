@@ -1,6 +1,6 @@
-# Plan des expériences secondaires (écrit AVANT leur lancement)
+# Plan des expériences secondaires 
 
-Date de rédaction : 27/11/2026. Statut : **exploratoire**. Ces expériences ont été décidées **après** avoir vu
+ Statut : **exploratoire**. Ces expériences ont été décidées **après** avoir vu
 les premiers résultats de la campagne principale (les agents perdent contre « restaurer si alerte » à bruit
 medium et high). Elles s'ajoutent à l'étude, ne la remplacent pas, et ne modifient ni `cyberdef/env.py`,
 ni `cyberdef/dqn.py`, ni `configs/protocol.json`. Elles sont à présenter comme telles dans le rapport.

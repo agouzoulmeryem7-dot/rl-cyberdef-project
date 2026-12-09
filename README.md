@@ -6,19 +6,19 @@ Ce projet étudie l'utilisation de l'apprentissage par renforcement pour la déf
 
 **Variation étudiée par le groupe :** sensibilité au bruit des alertes de sécurité (faux positifs et faux négatifs), en évaluant conjointement la sécurité du réseau et la disponibilité des services.
 
-## 1. État d'avancement du projet
+## 1. État du projet et résultats
 
-| Composante | État |
-|---|---|
-| Environnement de cyberdéfense simulé | Implémenté |
-| Politiques de référence aléatoire et heuristique | Implémentées et évaluées |
-| DQN de base | Implémenté et entraîné |
-| Étude initiale multi-graines du DQN | 4 graines d'entraînement (0, 1, 2, 3) |
-| Double DQN, Dueling DQN, PER (`use_double`, `use_dueling`, `use_per`) | Intégrés au DQN (code de Meryem), tests dans `tests/test_dqn_variants.py` |
-| Protocole figé et campagne (8 configs × 3 bruits × 5 graines) | Prêts à lancer (`configs/protocol.json`, `scripts/run_campaign.py`) |
-| Analyse statistique (IC bootstrap, effets des composants) | À réaliser (`scripts/analyze_results.py`) |
+Les expériences sont terminées. Retour moyen : plus il est proche de 0, meilleur il est.
 
-Les résultats initiaux du DQN restent préliminaires. À ce stade, le DQN de base n'a pas démontré de meilleures performances que la politique heuristique de référence.
+| Étude | Réglage | Plan | Résultat principal |
+|---|---|---|---|
+| 1 | lr 3e-4, 3 000 épisodes | 8 configs × 3 bruits × 8 graines | Aucune configuration ne bat « restaurer si alerte » à bruit medium et high |
+| 2 (décidée après l'étude 1) | lr 1e-4, 6 000 épisodes | 8 configs × 2 bruits × 8 graines | medium : 4 configurations battent l'heuristique (meilleure −16,3 contre −25,3) ; high : aucune |
+
+Dans l'étude 2, PER a un effet négatif aux deux niveaux de bruit. Les deux études diffèrent par le taux
+d'apprentissage et le nombre d'épisodes à la fois. PER n'a pas été réglé.
+
+Expériences secondaires (réglage de l'étude 1, exploratoires) : décalage de bruit, démarrage guidé, alertes en retard.
 
 ## 2. Installation
 
@@ -88,7 +88,7 @@ La disponibilité à une étape est calculée comme suit :
 
 `1 - (nombre d'hôtes isolés ou en cours de restauration / nombre total d'hôtes)`.
 
-L'environnement prend en charge trois niveaux de bruit des alertes : `low`, `medium` et `high`. Les taux de faux positifs et de faux négatifs varient conjointement dans le protocole expérimental actuel. Leurs valeurs restent provisoires jusqu'à la validation définitive du protocole.
+L'environnement prend en charge trois niveaux de bruit des alertes : `low`, `medium` et `high`. Les taux de faux positifs et de faux négatifs varient conjointement dans le protocole expérimental actuel. Leurs valeurs, choisies par le groupe, sont figées pour les campagnes.
 
 ## 5. Métriques d'évaluation
 
@@ -146,7 +146,7 @@ Code des configurations = bits (Double, Dueling, PER) : `D0U0P0` DQN de base, `D
 
 ## 10. Campagne d'expériences (tout relancer)
 
-Le protocole est figé dans `configs/protocol.json` : 8 configurations × 3 niveaux de bruit × graines 0–4,
+Le protocole est figé dans `configs/protocol.json` : 8 configurations × 3 niveaux de bruit × graines 0–4 (graines 5–7 ajoutées ensuite, voir `results_8seeds/`),
 mêmes hyperparamètres partout, 3000 épisodes, évaluation à ε = 0 sur 100 épisodes aux graines 200000+
 (les mêmes pour les agents et les références). Les graines d'entraînement sont `graine × 10000 + épisode`.
 
@@ -182,4 +182,28 @@ Sorties : `final_performance`, `baselines`, `vs_heuristic`, `component_effects` 
 d'abord) ; IC de Student et bootstrap sur les graines ; différence avec « restaurer si alerte » appariée sur les
 mêmes graines d'évaluation ; effets des composants et interactions du plan 2^3 calculés graine par graine.
 `summary.txt` est un résumé automatique : à relire, jamais à recopier sans interprétation.
+
+## 11. Étude 2 : réglage puis nouvelle ablation
+
+Plan : `docs/plan_etude2.md`. Protocole : `configs/protocol_v2.json`. Réglage : notebooks 03 et 04 ;
+campagne : notebook 05. Résultats : `results/tuning/` et `results/v2/`.
+
+Pour refaire l'analyse à partir des runs fournis :
+
+```bash
+python scripts/run_baselines_campaign.py --protocol configs/protocol_v2.json --out results/v2/campaign/baselines/eval.csv
+python scripts/run_campaign.py --protocol configs/protocol_v2.json --out results/v2/campaign --collect
+python scripts/analyze_results.py --train results/v2/campaign_training_curves.csv --eval results/v2/campaign_eval.csv --out results/v2
+python scripts/compare_studies.py
+python scripts/analyze_actions.py --root results/v2/campaign --name v2 --noise medium high
+```
+
+## 12. Expériences secondaires
+
+Plan : `docs/plan_experiences_secondaires.md`. Résultats : `results/secondary/`.
+
+```bash
+python scripts/analyze_secondary.py
+python scripts/plot_secondary.py
+```
 

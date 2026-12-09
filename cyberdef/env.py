@@ -37,10 +37,10 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
-# NIVEAUX DE BRUIT PROVISOIRES (taux de faux positifs, taux de faux négatifs).
+# NIVEAUX DE BRUIT (taux de faux positifs, taux de faux négatifs).
 # FP = P(alerte | hôte sain) ; FN = P(pas d'alerte | hôte infecté).
-# FP et FN varient ensemble. Valeurs de départ choisies par le groupe, NON issues d'une source :
-# à confirmer et à figer avant la campagne d'expériences.
+# FP et FN varient ensemble. Valeurs choisies par le groupe, NON issues d'une source,
+# figées pour les campagnes d'expériences (incluses dans l'empreinte du protocole).
 NOISE_LEVELS = {"low": (0.02, 0.05), "medium": (0.05, 0.15), "high": (0.10, 0.30)}
 
 ISOLATE, RESTORE, PATCH = 0, 1, 2

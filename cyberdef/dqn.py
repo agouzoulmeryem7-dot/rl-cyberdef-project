@@ -36,7 +36,7 @@ from .replay_buffer import PrioritizedReplayBuffer, ReplayBuffer
 @dataclass
 class DQNConfig:
     hidden_sizes: tuple = (128, 128)   # 2 couches cachées ReLU (comme Shen et al. 2024)
-    gamma: float = 0.9                 # facteur d'actualisation (0.99 instable ici : voir HANDOFF)
+    gamma: float = 0.9                 # facteur d'actualisation (0.99 instable ici)
     lr: float = 3e-4                   # pas d'apprentissage Adam
     batch_size: int = 64
     buffer_size: int = 50_000

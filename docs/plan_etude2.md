@@ -1,6 +1,6 @@
-# Plan de l'étude 2 : DQN de base réglé, puis nouvelle ablation (écrit AVANT lancement)
+# Plan de l'étude 2 : DQN de base réglé, puis nouvelle ablation 
 
-Date de rédaction : 2 décembre 2026. Statut : **étude 2, décidée après avoir vu les résultats de l'étude 1**.
+Statut : **étude 2, décidée après avoir vu les résultats de l'étude 1**.
 L'étude 1 (8 configurations x 3 bruits x graines 0 à 7, `configs/protocol.json`) reste inchangée et est rapportée
 telle quelle. L'étude 2 ne la remplace pas : les deux sont présentées côte à côte.
 
@@ -34,10 +34,6 @@ telle quelle. L'étude 2 ne la remplace pas : les deux sont présentées côte �
   `results/campaign/`). Le protocole v2 ne sera plus modifié après son lancement.
 - Analyse : `scripts/analyze_results.py` avec `--train/--eval/--out` pointant vers `results/v2/`.
 - Si le jeu retenu est `ref`, l'étude 2 reprend les hyperparamètres de l'étude 1 : on le dit et on ne relance pas la phase B.
-
-## Phase C (conditionnelle, non décidée) : réseau partageant ses poids entre les hôtes
-Possible si la phase A n'améliore pas nettement les scores. Elle exigerait un nouveau composant (nouveau code et tests)
-et sera décrite dans un plan séparé, avant tout lancement.
 
 ## Ce qu'on rapportera
 Les deux études, les classements du réglage (y compris les jeux qui n'ont rien amélioré), et les intervalles de

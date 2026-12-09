@@ -44,7 +44,7 @@ Le compromis entre sécurité et disponibilité constitue une dimension complém
 
 Notre travail suit une démarche expérimentale progressive :
 
-1. Comprendre et valider l'environnement de cyberdéfense fourni.
+1. Comprendre et valider l'environnement de cyberdéfense conçu par le groupe.
 2. Évaluer deux politiques de référence : une politique aléatoire et une heuristique basée sur les alertes.
 3. Implémenter et évaluer un DQN de base.
 4. Introduire progressivement les améliorations Double DQN, Dueling DQN et PER.
